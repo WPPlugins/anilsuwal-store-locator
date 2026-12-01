@@ -168,7 +168,7 @@ class Help_Page {
 					'hours'         => array(
 						'q' => __( 'How do opening hours work?', 'anilsuwal-store-locator' ),
 						/* translators: %s: link to the WordPress General Settings screen. */
-						'a' => sprintf( __( 'Set an opening and closing time for each day, or tick <strong>Closed</strong>. A day without times also counts as closed, and leaving every day empty hides opening hours for that store. <strong>Copy the first day to every day</strong> saves typing. "Today\'s hours" in the results use the site timezone from %s.', 'anilsuwal-store-locator' ), self::link( admin_url( 'options-general.php' ), __( 'Settings › General', 'anilsuwal-store-locator' ) ) ),
+						'a' => sprintf( __( 'Set an opening and closing time for each day, or tick <strong>Closed</strong>. A day without times also counts as closed, and leaving every day empty hides opening hours for that store. <strong>Copy the first day to every day</strong> saves typing. For public holidays and other one-off dates, add them under <strong>Holiday hours</strong>: each date is either closed or has its own hours, and replaces the weekly hours on that day. "Today\'s hours" in the results use the site timezone from %s.', 'anilsuwal-store-locator' ), self::link( admin_url( 'options-general.php' ), __( 'Settings › General', 'anilsuwal-store-locator' ) ) ),
 					),
 					'statuses'      => array(
 						'q' => __( 'What do the store statuses do?', 'anilsuwal-store-locator' ),

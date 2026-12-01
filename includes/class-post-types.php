@@ -229,6 +229,33 @@ class Post_Types {
 				),
 			)
 		);
+
+		register_post_meta(
+			self::POST_TYPE,
+			Store::meta_key( 'special_hours' ),
+			array(
+				'type'              => 'array',
+				'single'            => true,
+				'sanitize_callback' => array( Store::class, 'sanitize_special_hours' ),
+				'auth_callback'     => $auth,
+				'show_in_rest'      => array(
+					'schema' => array(
+						'type'  => 'array',
+						'items' => array(
+							'type'                 => 'object',
+							'properties'           => array(
+								'date'   => array( 'type' => 'string' ),
+								'label'  => array( 'type' => 'string' ),
+								'closed' => array( 'type' => 'boolean' ),
+								'open'   => array( 'type' => 'string' ),
+								'close'  => array( 'type' => 'string' ),
+							),
+							'additionalProperties' => false,
+						),
+					),
+				),
+			)
+		);
 	}
 
 	/**

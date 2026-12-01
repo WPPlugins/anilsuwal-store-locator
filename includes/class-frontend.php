@@ -140,6 +140,10 @@ class Frontend {
 				/* translators: %s: today's opening hours, for example "9:00 am – 5:30 pm". */
 				'today'            => __( 'Today: %s', 'anilsuwal-store-locator' ),
 				'closedToday'      => __( 'Closed today', 'anilsuwal-store-locator' ),
+				/* translators: 1: today's opening hours, 2: holiday name, for example "Christmas Eve". */
+				'todayHoliday'     => __( 'Today: %1$s (%2$s)', 'anilsuwal-store-locator' ),
+				/* translators: %s: holiday name, for example "Christmas Day". */
+				'closedHoliday'    => __( 'Closed today (%s)', 'anilsuwal-store-locator' ),
 				'mapLabel'         => __( 'Store map', 'anilsuwal-store-locator' ),
 			),
 		);

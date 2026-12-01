@@ -813,6 +813,12 @@ html.multstlo-no-scroll body {
 	font-weight: 600;
 }
 
+.multstlo-holiday-name {
+	display: block;
+	font-weight: 400;
+	font-size: 0.9em;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.multstlo-locator *,
 	.multstlo-single * {

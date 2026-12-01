@@ -1,5 +1,5 @@
 /**
- * Store edit screen: map picker, geocoding and opening hours helpers.
+ * Store edit screen: map picker, geocoding, opening hours and holiday hours helpers.
  */
 ( function () {
 	'use strict';
@@ -210,13 +210,66 @@
 		}
 	}
 
+	/* Holiday hours ------------------------------------------------------- */
+
+	function initSpecialHours() {
+		var box = document.querySelector( '[data-multstlo-special-hours]' );
+		if ( ! box ) {
+			return;
+		}
+
+		var rows = box.querySelector( '[data-multstlo-special-rows]' );
+		var template = box.querySelector( '[data-multstlo-special-template]' );
+		var head = box.querySelector( '[data-multstlo-special-head]' );
+		var empty = box.querySelector( '[data-multstlo-special-empty]' );
+		var next = rows.children.length;
+
+		function refresh() {
+			var has = rows.children.length > 0;
+			head.hidden = ! has;
+			empty.hidden = has;
+		}
+
+		box.querySelector( '[data-multstlo-special-add]' ).addEventListener( 'click', function () {
+			var html = template.innerHTML.replace( /__index__/g, String( next++ ) );
+			rows.insertAdjacentHTML( 'beforeend', html );
+			refresh();
+			var date = rows.lastElementChild.querySelector( 'input[type="date"]' );
+			if ( date ) {
+				date.focus();
+			}
+		} );
+
+		box.addEventListener( 'click', function ( event ) {
+			var remove = event.target.closest( '[data-multstlo-special-remove]' );
+			if ( ! remove ) {
+				return;
+			}
+			remove.closest( '[data-multstlo-special-row]' ).remove();
+			refresh();
+			box.querySelector( '[data-multstlo-special-add]' ).focus();
+		} );
+
+		box.addEventListener( 'change', function ( event ) {
+			if ( ! event.target.classList.contains( 'multstlo-closed-toggle' ) ) {
+				return;
+			}
+			var closed = event.target.checked;
+			event.target.closest( '[data-multstlo-special-row]' ).querySelectorAll( 'input[type="time"]' ).forEach( function ( input ) {
+				input.disabled = closed;
+			} );
+		} );
+	}
+
 	if ( 'loading' === document.readyState ) {
 		document.addEventListener( 'DOMContentLoaded', function () {
 			initMapPicker();
 			initHours();
+			initSpecialHours();
 		} );
 	} else {
 		initMapPicker();
 		initHours();
+		initSpecialHours();
 	}
 } )();

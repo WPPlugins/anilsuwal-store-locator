@@ -13,6 +13,7 @@
 		<custom-field action="copy">_multstlo_whatsapp</custom-field>
 		<custom-field action="copy">_multstlo_email</custom-field>
 		<custom-field action="copy">_multstlo_hours</custom-field>
+		<custom-field action="copy">_multstlo_special_hours</custom-field>
 		<custom-field action="copy">_multstlo_status</custom-field>
 		<custom-field action="copy">_multstlo_zip</custom-field>
 		<custom-field action="translate">_multstlo_street</custom-field>

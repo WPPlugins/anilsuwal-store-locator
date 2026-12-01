@@ -21,6 +21,11 @@ class Store {
 	const META_PREFIX = '_multstlo_';
 
 	/**
+	 * Most holiday hour dates kept per store.
+	 */
+	const MAX_SPECIAL_HOURS = 60;
+
+	/**
 	 * Meta key for a field.
 	 *
 	 * @param string $field Field name.
@@ -147,6 +152,7 @@ class Store {
 			'categories'    => self::terms( $id, Post_Types::CATEGORY ),
 			'tags'          => self::terms( $id, Post_Types::TAG ),
 			'hours'         => self::sanitize_hours( self::meta( $id, 'hours' ) ),
+			'special_hours' => self::upcoming_special_hours( self::sanitize_special_hours( self::meta( $id, 'special_hours' ) ) ),
 			'custom_fields' => array(),
 			'thumbnail'     => (string) get_the_post_thumbnail_url( $post, 'medium' ),
 		);
@@ -371,6 +377,94 @@ class Store {
 		}
 
 		return $clean;
+	}
+
+	/**
+	 * Sanitizes holiday hours: dates that have their own hours or are closed,
+	 * such as public holidays. Rows without a valid date are dropped, each date
+	 * is kept once (the last row wins) and the list is sorted by date. A date
+	 * without both times counts as closed, as it does for weekly hours.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return array<int,array{date:string,label:string,closed:bool,open:string,close:string}>
+	 */
+	public static function sanitize_special_hours( $value ) {
+		$value = is_array( $value ) ? $value : array();
+		$clean = array();
+
+		foreach ( $value as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+
+			$date = self::sanitize_date( isset( $row['date'] ) ? $row['date'] : '' );
+			if ( '' === $date ) {
+				continue;
+			}
+
+			$open  = self::sanitize_time( isset( $row['open'] ) ? $row['open'] : '' );
+			$close = self::sanitize_time( isset( $row['close'] ) ? $row['close'] : '' );
+			$label = isset( $row['label'] ) && is_scalar( $row['label'] ) ? sanitize_text_field( (string) $row['label'] ) : '';
+
+			$clean[ $date ] = array(
+				'date'   => $date,
+				'label'  => function_exists( 'mb_substr' ) ? mb_substr( $label, 0, 80 ) : substr( $label, 0, 80 ),
+				'closed' => ! empty( $row['closed'] ) || '' === $open || '' === $close,
+				'open'   => $open,
+				'close'  => $close,
+			);
+		}
+
+		ksort( $clean );
+
+		return array_slice( array_values( $clean ), 0, self::MAX_SPECIAL_HOURS );
+	}
+
+	/**
+	 * Holiday hours from today on (in the site's timezone), with display text.
+	 *
+	 * @param array $rows Sanitized holiday hours.
+	 * @return array<int,array{date:string,label:string,closed:bool,open:string,close:string,text:string,date_text:string}>
+	 */
+	public static function upcoming_special_hours( array $rows ) {
+		$today  = self::today();
+		$format = (string) get_option( 'date_format', 'F j, Y' );
+		$utc    = new \DateTimeZone( 'UTC' );
+		$out    = array();
+
+		foreach ( $rows as $row ) {
+			if ( $row['date'] < $today ) {
+				continue;
+			}
+			$row['text']      = self::format_day( $row );
+			$row['date_text'] = wp_date( $format, (int) strtotime( $row['date'] . ' 12:00:00 UTC' ), $utc );
+			$out[]            = $row;
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Today's date (Y-m-d) in the site's timezone.
+	 *
+	 * @return string
+	 */
+	public static function today() {
+		return (string) wp_date( 'Y-m-d', time() );
+	}
+
+	/**
+	 * Sanitizes a Y-m-d date.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string Empty string when invalid.
+	 */
+	public static function sanitize_date( $value ) {
+		$value = is_string( $value ) ? trim( $value ) : '';
+		if ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/', $value, $parts ) || ! checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) ) {
+			return '';
+		}
+		return $value;
 	}
 
 	/**

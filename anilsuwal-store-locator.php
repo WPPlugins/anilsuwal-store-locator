@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Multiple Store Locator
  * Description:       A full store locator built on Leaflet and OpenStreetMap. No Google API key, no map billing.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Anil Suwal
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MULTSTLO_VERSION', '1.0.0' );
+define( 'MULTSTLO_VERSION', '1.0.1' );
 define( 'MULTSTLO_FILE', __FILE__ );
 define( 'MULTSTLO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MULTSTLO_URL', plugin_dir_url( __FILE__ ) );

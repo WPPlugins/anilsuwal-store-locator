@@ -204,12 +204,21 @@
   margin: 0px;
 }
 
+.multstlo-admin .tw-my-2 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
 .multstlo-admin .tw--mb-px {
   margin-bottom: -1px;
 }
 
 .multstlo-admin .tw-mb-0 {
   margin-bottom: 0px;
+}
+
+.multstlo-admin .tw-mb-2 {
+  margin-bottom: 0.5rem;
 }
 
 .multstlo-admin .tw-ml-1 {
@@ -336,6 +345,10 @@
   min-width: 0px;
 }
 
+.multstlo-admin .tw-min-w-\[700px\] {
+  min-width: 700px;
+}
+
 .multstlo-admin .tw-max-w-\[560px\] {
   max-width: 560px;
 }
@@ -372,6 +385,10 @@
 
 .multstlo-admin .tw-grid-cols-1 {
   grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.multstlo-admin .tw-grid-cols-\[150px_minmax\(120px\,1fr\)_60px_120px_120px_70px\] {
+  grid-template-columns: 150px minmax(120px,1fr) 60px 120px 120px 70px;
 }
 
 .multstlo-admin .tw-grid-cols-\[minmax\(90px\,120px\)_70px_minmax\(110px\,150px\)_minmax\(110px\,150px\)\] {
@@ -454,6 +471,10 @@
 
 .multstlo-admin .tw-overflow-hidden {
   overflow: hidden;
+}
+
+.multstlo-admin .tw-overflow-x-auto {
+  overflow-x: auto;
 }
 
 .multstlo-admin .tw-whitespace-nowrap {

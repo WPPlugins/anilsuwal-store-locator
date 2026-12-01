@@ -69,6 +69,7 @@ class Store_Meta_Boxes {
 		add_meta_box( 'multstlo-contact', __( 'Contact', 'anilsuwal-store-locator' ), array( __CLASS__, 'render_contact' ), $type, 'normal', 'high' );
 		add_meta_box( 'multstlo-description', __( 'Description', 'anilsuwal-store-locator' ), array( __CLASS__, 'render_description' ), $type, 'normal', 'high' );
 		add_meta_box( 'multstlo-hours', __( 'Opening hours', 'anilsuwal-store-locator' ), array( __CLASS__, 'render_hours' ), $type, 'normal', 'default' );
+		add_meta_box( 'multstlo-special-hours', __( 'Holiday hours', 'anilsuwal-store-locator' ), array( __CLASS__, 'render_special_hours' ), $type, 'normal', 'default' );
 
 		if ( Settings::custom_fields() ) {
 			add_meta_box( 'multstlo-custom', __( 'Additional fields', 'anilsuwal-store-locator' ), array( __CLASS__, 'render_custom' ), $type, 'normal', 'default' );
@@ -233,6 +234,87 @@ class Store_Meta_Boxes {
 	}
 
 	/**
+	 * Holiday hours box: dates with their own hours or a closure. Only today
+	 * and later dates are listed, so past dates are dropped on the next save.
+	 *
+	 * @param WP_Post $post Post.
+	 */
+	public static function render_special_hours( $post ) {
+		$today = Store::today();
+		$rows  = array_values(
+			array_filter(
+				Store::sanitize_special_hours( Store::meta( $post->ID, 'special_hours' ) ),
+				static function ( $row ) use ( $today ) {
+					return $row['date'] >= $today;
+				}
+			)
+		);
+		$grid  = 'tw-grid tw-grid-cols-[150px_minmax(120px,1fr)_60px_120px_120px_70px] tw-items-center tw-gap-3';
+		?>
+		<div class="multstlo-special-hours" data-multstlo-special-hours>
+			<p class="tw-mt-1 tw-mb-2 tw-text-wp-sm tw-text-wp-muted"><?php esc_html_e( 'Different hours or a closure on specific dates, such as public holidays. On these dates they replace the weekly hours. Past dates are removed when you save.', 'anilsuwal-store-locator' ); ?></p>
+			<div class="tw-overflow-x-auto">
+				<div class="tw-min-w-[700px]">
+					<div class="<?php echo esc_attr( $grid ); ?> tw-py-1.5 tw-text-wp-xs tw-font-semibold tw-text-wp-muted" aria-hidden="true" data-multstlo-special-head<?php echo $rows ? '' : ' hidden'; ?>>
+						<span><?php esc_html_e( 'Date', 'anilsuwal-store-locator' ); ?></span>
+						<span><?php esc_html_e( 'Name (optional)', 'anilsuwal-store-locator' ); ?></span>
+						<span><?php esc_html_e( 'Closed', 'anilsuwal-store-locator' ); ?></span>
+						<span><?php esc_html_e( 'Opens', 'anilsuwal-store-locator' ); ?></span>
+						<span><?php esc_html_e( 'Closes', 'anilsuwal-store-locator' ); ?></span>
+						<span></span>
+					</div>
+					<div data-multstlo-special-rows>
+						<?php
+						foreach ( $rows as $index => $row ) {
+							self::special_hours_row( (string) $index, $row, $grid );
+						}
+						?>
+					</div>
+				</div>
+			</div>
+			<p class="tw-my-2 tw-text-wp-sm tw-text-wp-muted" data-multstlo-special-empty<?php echo $rows ? ' hidden' : ''; ?>><?php esc_html_e( 'No holiday hours yet.', 'anilsuwal-store-locator' ); ?></p>
+			<button type="button" class="button" data-multstlo-special-add><?php esc_html_e( 'Add a date', 'anilsuwal-store-locator' ); ?></button>
+			<template data-multstlo-special-template>
+				<?php
+				self::special_hours_row(
+					'__index__',
+					array(
+						'date'   => '',
+						'label'  => '',
+						'closed' => true,
+						'open'   => '',
+						'close'  => '',
+					),
+					$grid
+				);
+				?>
+			</template>
+		</div>
+		<?php
+	}
+
+	/**
+	 * One row of the holiday hours box.
+	 *
+	 * @param string $index Row index in the field names.
+	 * @param array  $row   Date, label, closed, open and close.
+	 * @param string $grid  Grid classes shared with the header.
+	 */
+	private static function special_hours_row( $index, array $row, $grid ) {
+		$name = 'multstlo[special_hours][' . $index . ']';
+		?>
+		<div class="<?php echo esc_attr( $grid ); ?> tw-border-0 tw-border-t tw-border-solid tw-border-wp-line-3 tw-py-1 tw-text-wp-sm" data-multstlo-special-row role="group" aria-label="<?php esc_attr_e( 'Holiday date', 'anilsuwal-store-locator' ); ?>">
+			<input type="date" class="tw-px-1.5 tw-py-1" name="<?php echo esc_attr( $name . '[date]' ); ?>" value="<?php echo esc_attr( $row['date'] ); ?>" aria-label="<?php esc_attr_e( 'Date', 'anilsuwal-store-locator' ); ?>">
+			<input type="text" class="tw-w-full tw-px-1.5 tw-py-1" name="<?php echo esc_attr( $name . '[label]' ); ?>" value="<?php echo esc_attr( $row['label'] ); ?>" maxlength="80" placeholder="<?php esc_attr_e( 'Christmas Day', 'anilsuwal-store-locator' ); ?>" aria-label="<?php esc_attr_e( 'Name (optional)', 'anilsuwal-store-locator' ); ?>">
+			<input type="checkbox" class="multstlo-closed-toggle" name="<?php echo esc_attr( $name . '[closed]' ); ?>" value="1" <?php checked( $row['closed'] ); ?> aria-label="<?php esc_attr_e( 'Closed all day', 'anilsuwal-store-locator' ); ?>">
+			<input type="time" class="tw-px-1.5 tw-py-1" name="<?php echo esc_attr( $name . '[open]' ); ?>" value="<?php echo esc_attr( $row['open'] ); ?>" <?php disabled( $row['closed'] ); ?> aria-label="<?php esc_attr_e( 'Opening time', 'anilsuwal-store-locator' ); ?>">
+			<input type="time" class="tw-px-1.5 tw-py-1" name="<?php echo esc_attr( $name . '[close]' ); ?>" value="<?php echo esc_attr( $row['close'] ); ?>" <?php disabled( $row['closed'] ); ?> aria-label="<?php esc_attr_e( 'Closing time', 'anilsuwal-store-locator' ); ?>">
+			<button type="button" class="button-link button-link-delete" data-multstlo-special-remove><?php esc_html_e( 'Remove', 'anilsuwal-store-locator' ); ?></button>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Additional fields box.
 	 *
 	 * @param WP_Post $post Post.
@@ -325,6 +407,22 @@ class Store_Meta_Boxes {
 
 		$hours = isset( $input['hours'] ) && is_array( $input['hours'] ) ? $input['hours'] : array();
 		update_post_meta( $post_id, Store::meta_key( 'hours' ), Store::sanitize_hours( $hours ) );
+
+		$today   = Store::today();
+		$special = isset( $input['special_hours'] ) && is_array( $input['special_hours'] ) ? $input['special_hours'] : array();
+		$special = array_values(
+			array_filter(
+				Store::sanitize_special_hours( $special ),
+				static function ( $row ) use ( $today ) {
+					return $row['date'] >= $today;
+				}
+			)
+		);
+		if ( $special ) {
+			update_post_meta( $post_id, Store::meta_key( 'special_hours' ), $special );
+		} else {
+			delete_post_meta( $post_id, Store::meta_key( 'special_hours' ) );
+		}
 
 		self::maybe_geocode( $post_id );
 

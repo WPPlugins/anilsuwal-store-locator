@@ -131,7 +131,46 @@
 		return DAY_KEYS[ shifted.getUTCDay() ];
 	}
 
+	/** Today's date (YYYY-MM-DD) in the site's timezone. */
+	function todayDate() {
+		var tz = data.timezone || {};
+		if ( tz.name ) {
+			try {
+				var parts = {};
+				new Intl.DateTimeFormat( 'en-US', { timeZone: tz.name, year: 'numeric', month: '2-digit', day: '2-digit' } )
+					.formatToParts( new Date() )
+					.forEach( function ( part ) {
+						parts[ part.type ] = part.value;
+					} );
+				return parts.year + '-' + parts.month + '-' + parts.day;
+			} catch ( e ) {
+				// Fall back to the offset below.
+			}
+		}
+		return new Date( Date.now() + ( tz.offset || 0 ) * 60000 ).toISOString().slice( 0, 10 );
+	}
+
+	/** Holiday hours for today, or null. */
+	function specialToday( store ) {
+		var today = todayDate();
+		var rows = store.special_hours || [];
+		for ( var i = 0; i < rows.length; i++ ) {
+			if ( rows[ i ].date === today ) {
+				return rows[ i ];
+			}
+		}
+		return null;
+	}
+
 	function hoursToday( store ) {
+		var special = specialToday( store );
+		if ( special ) {
+			if ( special.closed ) {
+				return special.label ? format( i18n.closedHoliday, special.label ) : i18n.closedToday;
+			}
+			return special.label ? format( i18n.todayHoliday, special.text, special.label ) : format( i18n.today, special.text );
+		}
+
 		var text = store.hours_text || {};
 		var day = store.hours && store.hours[ todayKey() ];
 		if ( ! text[ todayKey() ] ) {

@@ -4,7 +4,7 @@ Tags: store locator, map, leaflet, openstreetmap, locations
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,92 +12,22 @@ A full store locator on Leaflet and OpenStreetMap. No Google API key, no map bil
 
 == Description ==
 
-Multiple Store Locator adds a searchable map of your stores to any page. Visitors type an address or ZIP code, or use their current location, and see the nearest stores on the map and in a list beside it.
+Multiple Store Locator adds a searchable map of your stores to any page. Visitors search by address or ZIP code, or use their current location, and see the nearest stores on the map and in a list beside it.
 
-The map runs on [Leaflet](https://leafletjs.com/) and OpenStreetMap, so you don't need a Google Maps API key or a billing account. Leaflet is bundled with the plugin.
+The map runs on [Leaflet](https://leafletjs.com/) and OpenStreetMap, so you don't need a Google Maps API key or a billing account. Everything is free, with no store limit.
 
-Everything in this plugin is free. There is no store limit and nothing is locked.
+= Features =
 
-= Store management =
-
-* A Multiple Store Locator section in the admin with name, address, phone, email, website, WhatsApp number, description and image
-* A map in the edit screen: drag the pin or click the map to set the exact location
-* "Get coordinates from address" looks up the address with OpenStreetMap Nominatim. Coordinates are also looked up on save when you leave them empty.
-* "Geocode missing stores" fixes every store without coordinates in one click, at Nominatim's 1 request per second
-* Unlimited stores
-* Store categories (hierarchical) and brands
-* Weekly opening hours, with a "Closed" switch for each day
-* Up to 3 custom text fields, named in the settings
-* Store status: Active, Temporarily closed or Coming soon, with list views, filters and badges
-* Duplicate a store from the store list
-* Export stores to CSV, all of them or by store status
-* Works on multisite. Each site keeps its own stores.
-
-= Map =
-
-* OpenStreetMap tiles, with no API key
-* 4 map styles: OpenStreetMap Standard, Carto Light, Carto Dark and Esri Imagery
-* Marker clustering
-* Marker color setting
-* Popups with name, address, phone, today's hours, distance and a directions link
-* Zoom controls, fullscreen button, gesture handling (Ctrl + scroll, two fingers on touch screens) and scroll lock
-* Map height, locator width (wide, full or content), default center ("Pick on map") and default zoom
-* Lazy loading: the map loads only when it scrolls into view
-
-= Search =
-
-* Address and ZIP code search
-* "Use my location" button
-* Radius dropdown in kilometers or miles
-* Distance search with the Haversine formula in SQL and a bounding-box prefilter on an indexed table, so it stays fast with thousands of stores
-* Category filter and store name search
-* Limit geocoding to selected countries
-* When no store is inside the radius, the nearest store is shown instead
-
-= Results =
-
-* A results list that stays in sync with the map. Hover or focus a result to highlight its marker. Click a marker to highlight its result.
-* Two layouts: list left of the map, or list below the map
-* Sort by distance or name
-* "Load more" button
-* Stacks on phones and narrow columns
-* Choose what the list and popups show: address, distance, phone, email, today's hours, directions, WhatsApp, website and status badge
-* Customization page with a live preview: colors for links, buttons, text, result cards and borders (or follow your theme), font, text size, corner radius, card styles (bordered, shadow, flat), outline or filled buttons, pill or underlined links, marker shape (pin, circle, dot) and size, and cluster colors
-
-= Directions and contact =
-
-* Directions link to Google Maps, Apple Maps or OpenStreetMap, or detect the device (Apple Maps on iPhone and iPad)
-* Call, Email, WhatsApp and Website buttons
-
-= Store pages and SEO =
-
-* Each store has its own page at /stores/store-name/ (the base is configurable) with a map, address, contact details, opening hours and a link back to the locator
-* LocalBusiness JSON-LD with name, address, coordinates, phone and URL
-* Store pages are added to the WordPress sitemap, and work with the Yoast SEO and Rank Math sitemaps. You can leave them out with one setting.
-
-= Page builders =
-
-* Shortcode: `[anilsuwal_store_locator]`, or `[anilsuwal_store_locator store="123"]` for a map of one store
-* "Multiple Store Locator" block for the block editor
-* Elementor widget
-
-= For developers =
-
-* Read-only REST API: `GET /wp-json/anilsuwal-store-locator/v1/stores`, `GET /wp-json/anilsuwal-store-locator/v1/stores/{id}` and `GET /wp-json/anilsuwal-store-locator/v1/search`
-* Tools page: how to add the locator, CSV export, geocoding progress, cache clearing and system info
-* Help Center with a searchable FAQ that links straight to the right settings
-* Actions and filters for the search query, store data, output, schema and settings
-* Theme template overrides
-* Server-side geocoding cache that respects Nominatim's limit of 1 request per second
-* Search result caching with transients or your object cache
-* Scripts and styles load only on pages that show a locator or a store
-
-= Privacy and accessibility =
-
+* Unlimited stores with address, phone, email, website, opening hours, categories and brands
+* Holiday hours: close a store or change its hours on specific dates, such as public holidays
+* Get coordinates from the address, or place the pin on a map
+* Search by address, ZIP code or the visitor's location, with radius and category filters
+* A results list that stays in sync with the map, with marker clustering and directions links
+* A page for each store with a map, contact details and opening hours
+* A Customization page with a live preview for colors, fonts, card styles and markers
+* Add the locator with a block, a shortcode or an Elementor widget
+* Optional consent before map tiles load
 * Translation-ready, with RTL support
-* Works with WPML and Polylang
-* Optional consent button before map tiles load or the visitor's location is used
-* Keyboard-friendly list and controls, ARIA labels and visible focus outlines
 
 == External services ==
 
@@ -177,46 +107,19 @@ These libraries are bundled in `assets/vendor/`. The readable source files ship 
 
 No. The plugin uses Leaflet with free map tiles from OpenStreetMap, CARTO or Esri.
 
-= Which shortcode attributes are there? =
-
-`[anilsuwal_store_locator category="outlets" radius="50" layout="list-below" height="600" zoom="10"]`
-
-* `category`: a category slug. Shows only stores in that category and hides the category filter.
-* `radius`: the radius that is selected by default.
-* `layout`: `list-left` or `list-below`.
-* `height`: map height in pixels, or any CSS length such as `70vh`.
-* `zoom`: zoom level before any results are shown, from 1 to 19.
-* `store`: a store ID. Shows a map of just that store.
-
 = Why doesn't my store show up on the map? =
 
-A store needs coordinates. The store list shows "Missing · Geocode" for stores that need them. Click "Geocode missing stores" on the list or in Multiple Store Locator > Tools, or open the store and click "Get coordinates from address".
-
-= Can I change how the locator or store page looks? =
-
-Yes. Copy a file from the plugin's `templates/` folder to `yourtheme/anilsuwal-store-locator/` and edit it there. For full control of the store page, add a `single-multstlo_store.php` template to your theme.
+A store needs coordinates. Click "Geocode missing stores" on the store list or in Multiple Store Locator > Tools, or open the store and click "Get coordinates from address".
 
 = Is the plugin GDPR-friendly? =
 
-Turn on Multiple Store Locator > Settings > Privacy > Map consent. Visitors then see a button, and map tiles and location lookups wait until they click it. Address searches go through your server, so the visitor's IP address is not sent to Nominatim.
-
-= Does it work with page caching? =
-
-Yes. Search results come from the REST API, so cached pages still show fresh results.
-
-= What happens to my stores if I delete the plugin? =
-
-They are kept, unless you turn on Multiple Store Locator > Settings > Advanced > Uninstall before deleting the plugin.
-
-= The list shows under the map instead of beside it =
-
-The list sits beside the map when the locator is at least 720px wide. Set Multiple Store Locator > Settings > Map > Locator width to "Wide" or "Full width", or give the block wide or full alignment.
+Turn on Multiple Store Locator > Settings > Privacy > Map consent. Map tiles and location lookups then wait until the visitor agrees. Address searches go through your server, so the visitor's IP address is not sent to Nominatim.
 
 == Screenshots ==
 
 1. The store locator after an address search. Results are sorted by distance, and the popup shows the address, phone, today's hours and a directions link.
 2. On phones, the map and the results list stack in one column.
-3. Each store gets its own page with a map, contact buttons, custom fields and weekly opening hours.
+3. Each store gets its own page with a map, contact buttons, custom fields, weekly opening hours and holiday hours.
 4. All Stores shows each store's address, category, status and coordinates. Stores without coordinates can be geocoded in one click.
 5. Editing a store: get coordinates from the address, or drag the pin on the map.
 6. Customization: colors, fonts, card and button styles, with a live preview.
@@ -225,10 +128,10 @@ The list sits beside the map when the locator is at least 720px wide. Set Multip
 
 == Changelog ==
 
+= 1.0.1 =
+* New: Holiday hours. Close a store or give it different hours on specific dates. They show in the locator's "Today" line and on the store page.
+* New: Holiday hours column in the CSV export.
+* Fix: The "Export CSV" button on All Stores showed "The link you followed has expired" instead of downloading the file.
+
 = 1.0.0 =
 * First release.
-
-== Upgrade Notice ==
-
-= 1.0.0 =
-First release.

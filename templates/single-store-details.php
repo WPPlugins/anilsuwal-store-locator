@@ -9,6 +9,7 @@
  * @var array $args {
  *     @type array  $store      Store data from multstlo_get_store().
  *     @type array  $hours      Opening hours rows (empty when hidden or not set).
+ *     @type array  $holidays   Upcoming holiday hours, each with date_text, label and text (empty when hidden or not set).
  *     @type array  $settings   Plugin settings.
  *     @type string $directions Directions URL (empty when hidden).
  *     @type string $back_url   Link back to the locator page, or empty.
@@ -146,6 +147,25 @@ $multstlo_contact  = $multstlo_settings['single_show_contact'];
 				<?php foreach ( $args['hours'] as $multstlo_row ) : ?>
 					<tr class="multstlo-hours-<?php echo esc_attr( $multstlo_row['key'] ); ?>">
 						<th scope="row"><?php echo esc_html( $multstlo_row['day'] ); ?></th>
+						<td><?php echo esc_html( $multstlo_row['text'] ); ?></td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
+	<?php endif; ?>
+
+	<?php if ( ! empty( $args['holidays'] ) ) : ?>
+		<h2 class="multstlo-single-heading"><?php esc_html_e( 'Holiday hours', 'anilsuwal-store-locator' ); ?></h2>
+		<table class="multstlo-hours multstlo-holidays">
+			<tbody>
+				<?php foreach ( $args['holidays'] as $multstlo_row ) : ?>
+					<tr>
+						<th scope="row">
+							<?php echo esc_html( $multstlo_row['date_text'] ); ?>
+							<?php if ( '' !== $multstlo_row['label'] ) : ?>
+								<span class="multstlo-holiday-name"><?php echo esc_html( $multstlo_row['label'] ); ?></span>
+							<?php endif; ?>
+						</th>
 						<td><?php echo esc_html( $multstlo_row['text'] ); ?></td>
 					</tr>
 				<?php endforeach; ?>

@@ -511,7 +511,9 @@ class Store_List {
 	// CSV export.
 
 	/**
-	 * Export URL.
+	 * Export URL, not HTML-escaped: the admin script sets it as a link's href.
+	 * wp_nonce_url() would return "&amp;", which a script-set href keeps as is,
+	 * so the nonce would never arrive. Escape it with esc_url() when printing it.
 	 *
 	 * @param string $store_status Optional store status filter.
 	 * @return string
@@ -521,7 +523,7 @@ class Store_List {
 		if ( $store_status ) {
 			$url = add_query_arg( 'store_status', $store_status, $url );
 		}
-		return wp_nonce_url( $url, self::EXPORT_ACTION );
+		return add_query_arg( '_wpnonce', wp_create_nonce( self::EXPORT_ACTION ), $url );
 	}
 
 	/**
@@ -531,27 +533,28 @@ class Store_List {
 	 */
 	private static function export_columns() {
 		$columns = array(
-			'id'          => 'id',
-			'name'        => 'name',
-			'slug'        => 'slug',
-			'post_status' => 'post_status',
-			'status'      => 'store_status',
-			'street'      => 'street',
-			'city'        => 'city',
-			'state'       => 'state',
-			'zip'         => 'zip',
-			'country'     => 'country',
-			'lat'         => 'lat',
-			'lng'         => 'lng',
-			'phone'       => 'phone',
-			'email'       => 'email',
-			'website'     => 'website',
-			'whatsapp'    => 'whatsapp',
-			'categories'  => 'categories',
-			'brands'      => 'brands',
-			'hours'       => 'hours',
-			'description' => 'description',
-			'url'         => 'url',
+			'id'            => 'id',
+			'name'          => 'name',
+			'slug'          => 'slug',
+			'post_status'   => 'post_status',
+			'status'        => 'store_status',
+			'street'        => 'street',
+			'city'          => 'city',
+			'state'         => 'state',
+			'zip'           => 'zip',
+			'country'       => 'country',
+			'lat'           => 'lat',
+			'lng'           => 'lng',
+			'phone'         => 'phone',
+			'email'         => 'email',
+			'website'       => 'website',
+			'whatsapp'      => 'whatsapp',
+			'categories'    => 'categories',
+			'brands'        => 'brands',
+			'hours'         => 'hours',
+			'holiday_hours' => 'holiday_hours',
+			'description'   => 'description',
+			'url'           => 'url',
 		);
 
 		foreach ( Settings::custom_fields() as $number => $field ) {
@@ -647,28 +650,35 @@ class Store_List {
 			}
 		}
 
+		// For example "2026-12-25 closed (Christmas Day); 2026-12-24 10:00-14:00".
+		$holidays = array();
+		foreach ( Store::sanitize_special_hours( Store::meta( $id, 'special_hours' ) ) as $row ) {
+			$holidays[] = $row['date'] . ' ' . ( $row['closed'] ? 'closed' : $row['open'] . '-' . $row['close'] ) . ( '' !== $row['label'] ? ' (' . $row['label'] . ')' : '' );
+		}
+
 		$values = array(
-			'id'          => $id,
-			'name'        => $store['name'],
-			'slug'        => $post->post_name,
-			'post_status' => $post->post_status,
-			'status'      => $store['status'],
-			'street'      => $store['street'],
-			'city'        => $store['city'],
-			'state'       => $store['state'],
-			'zip'         => $store['zip'],
-			'country'     => $store['country'],
-			'lat'         => (string) Store::meta( $id, 'lat' ),
-			'lng'         => (string) Store::meta( $id, 'lng' ),
-			'phone'       => $store['phone'],
-			'email'       => $store['email'],
-			'website'     => $store['website'],
-			'whatsapp'    => $store['whatsapp'],
-			'categories'  => implode( '|', wp_list_pluck( $store['categories'], 'name' ) ),
-			'brands'      => implode( '|', wp_list_pluck( $store['tags'], 'name' ) ),
-			'hours'       => implode( '; ', $hours ),
-			'description' => wp_strip_all_tags( $post->post_content ),
-			'url'         => (string) get_permalink( $post ),
+			'id'            => $id,
+			'name'          => $store['name'],
+			'slug'          => $post->post_name,
+			'post_status'   => $post->post_status,
+			'status'        => $store['status'],
+			'street'        => $store['street'],
+			'city'          => $store['city'],
+			'state'         => $store['state'],
+			'zip'           => $store['zip'],
+			'country'       => $store['country'],
+			'lat'           => (string) Store::meta( $id, 'lat' ),
+			'lng'           => (string) Store::meta( $id, 'lng' ),
+			'phone'         => $store['phone'],
+			'email'         => $store['email'],
+			'website'       => $store['website'],
+			'whatsapp'      => $store['whatsapp'],
+			'categories'    => implode( '|', wp_list_pluck( $store['categories'], 'name' ) ),
+			'brands'        => implode( '|', wp_list_pluck( $store['tags'], 'name' ) ),
+			'hours'         => implode( '; ', $hours ),
+			'holiday_hours' => implode( '; ', $holidays ),
+			'description'   => wp_strip_all_tags( $post->post_content ),
+			'url'           => (string) get_permalink( $post ),
 		);
 
 		for ( $i = 1; $i <= 3; $i++ ) {

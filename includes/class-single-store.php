@@ -99,6 +99,7 @@ class Single_Store {
 				array(
 					'store'      => $store,
 					'hours'      => $settings['single_show_hours'] ? Store::hours_rows( $store['hours'] ) : array(),
+					'holidays'   => $settings['single_show_hours'] ? $store['special_hours'] : array(),
 					'settings'   => $settings,
 					'directions' => $directions,
 					'back_url'   => $back_url,
