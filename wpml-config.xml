@@ -1,0 +1,36 @@
+<wpml-config>
+	<custom-types>
+		<custom-type translate="1">multstlo_store</custom-type>
+	</custom-types>
+	<taxonomies>
+		<taxonomy translate="1">multstlo_category</taxonomy>
+		<taxonomy translate="1">multstlo_tag</taxonomy>
+	</taxonomies>
+	<custom-fields>
+		<custom-field action="copy">_multstlo_lat</custom-field>
+		<custom-field action="copy">_multstlo_lng</custom-field>
+		<custom-field action="copy">_multstlo_phone</custom-field>
+		<custom-field action="copy">_multstlo_whatsapp</custom-field>
+		<custom-field action="copy">_multstlo_email</custom-field>
+		<custom-field action="copy">_multstlo_hours</custom-field>
+		<custom-field action="copy">_multstlo_status</custom-field>
+		<custom-field action="copy">_multstlo_zip</custom-field>
+		<custom-field action="translate">_multstlo_street</custom-field>
+		<custom-field action="translate">_multstlo_city</custom-field>
+		<custom-field action="translate">_multstlo_state</custom-field>
+		<custom-field action="translate">_multstlo_country</custom-field>
+		<custom-field action="translate">_multstlo_website</custom-field>
+		<custom-field action="translate">_multstlo_custom_1</custom-field>
+		<custom-field action="translate">_multstlo_custom_2</custom-field>
+		<custom-field action="translate">_multstlo_custom_3</custom-field>
+	</custom-fields>
+	<admin-texts>
+		<key name="multstlo_settings">
+			<key name="consent_text" />
+			<key name="consent_button" />
+			<key name="custom_field_1" />
+			<key name="custom_field_2" />
+			<key name="custom_field_3" />
+		</key>
+	</admin-texts>
+</wpml-config>

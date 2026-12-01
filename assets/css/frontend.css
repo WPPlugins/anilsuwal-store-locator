@@ -1,0 +1,821 @@
+/**
+ * Multiple Store Locator frontend styles.
+ *
+ * Uses logical properties (inline-start/end) so the layout mirrors in RTL
+ * languages without a separate stylesheet. Fonts and text color come from the theme.
+ */
+
+.multstlo-locator,
+.multstlo-single {
+	--multstlo-primary: #2271b1;
+	--multstlo-button: #2271b1;
+	--multstlo-button-text: #fff;
+	--multstlo-map-height: 500px;
+	--multstlo-radius: 6px;
+	--multstlo-border: rgba(127, 127, 127, 0.35);
+	--multstlo-muted: inherit;
+	--multstlo-surface: rgba(127, 127, 127, 0.08);
+	font: inherit;
+	font-family: var(--multstlo-font, inherit);
+	font-size: var(--multstlo-font-size, 100%);
+	color: var(--multstlo-text, inherit);
+	box-sizing: border-box;
+}
+
+.multstlo-locator *,
+.multstlo-locator *::before,
+.multstlo-locator *::after,
+.multstlo-single *,
+.multstlo-single *::before,
+.multstlo-single *::after {
+	box-sizing: inherit;
+}
+
+.multstlo-locator {
+	container-type: inline-size;
+	inline-size: 100%;
+	margin-inline: auto;
+	margin-block: 1.5em;
+}
+
+.multstlo-sr-only {
+	position: absolute !important;
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Search form ------------------------------------------------------------ */
+
+.multstlo-search {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75em;
+	align-items: flex-end;
+	margin: 0 0 1em;
+}
+
+.multstlo-field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3em;
+	flex: 1 1 8em;
+	min-inline-size: 0;
+}
+
+.multstlo-field-address {
+	flex: 2 1 13em;
+}
+
+.multstlo-field-submit {
+	flex: 0 0 auto;
+}
+
+.multstlo-field label,
+.multstlo-sort label {
+	font-size: 0.875em;
+	font-weight: 600;
+}
+
+.multstlo-input,
+.multstlo-select,
+.multstlo-locator select {
+	inline-size: 100%;
+	min-block-size: 2.75em;
+	padding: 0.5em 0.75em;
+	font: inherit;
+	color: inherit;
+	background-color: transparent;
+	border: 1px solid var(--multstlo-border);
+	border-radius: var(--multstlo-radius);
+}
+
+.multstlo-locator select option {
+	color: #1e1e1e;
+	background: #fff;
+}
+
+.multstlo-input-group {
+	position: relative;
+	display: flex;
+}
+
+.multstlo-input-group .multstlo-input {
+	padding-inline-end: 3em;
+}
+
+.multstlo-locate {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2.75em;
+	padding: 0;
+	color: var(--multstlo-primary);
+	background: transparent;
+	border: 0;
+	border-radius: var(--multstlo-radius);
+	cursor: pointer;
+}
+
+.multstlo-locate:disabled {
+	opacity: 0.5;
+	cursor: progress;
+}
+
+.multstlo-button,
+.multstlo-locator .multstlo-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4em;
+	min-block-size: 2.75em;
+	padding: 0.5em 1.25em;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--multstlo-button-text);
+	text-decoration: none;
+	background: var(--multstlo-button);
+	border: 1px solid var(--multstlo-button);
+	border-radius: var(--multstlo-radius);
+	cursor: pointer;
+}
+
+.multstlo-button:hover,
+.multstlo-button:focus-visible {
+	color: var(--multstlo-button-text);
+	filter: brightness(0.92);
+}
+
+.multstlo-button:disabled {
+	opacity: 0.6;
+	cursor: progress;
+}
+
+.multstlo-button-secondary {
+	color: var(--multstlo-button);
+	background: transparent;
+}
+
+.multstlo-button-secondary:hover,
+.multstlo-button-secondary:focus-visible {
+	color: var(--multstlo-button);
+	background: var(--multstlo-surface);
+}
+
+.multstlo-locator :focus-visible,
+.multstlo-single :focus-visible {
+	outline: 2px solid var(--multstlo-primary);
+	outline-offset: 2px;
+}
+
+/* Layout ------------------------------------------------------------------ */
+
+.multstlo-body {
+	display: flex;
+	gap: 1em;
+}
+
+.multstlo-layout-list_left .multstlo-body {
+	flex-direction: row;
+	align-items: stretch;
+}
+
+.multstlo-layout-list_left .multstlo-results {
+	display: flex;
+	flex-direction: column;
+	flex: 0 0 min(22em, 38%);
+	max-block-size: var(--multstlo-map-height);
+}
+
+.multstlo-layout-list_left .multstlo-list {
+	flex: 1 1 auto;
+	min-block-size: 0;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.multstlo-layout-list_left .multstlo-map-wrap {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+}
+
+.multstlo-layout-list_below .multstlo-body {
+	flex-direction: column;
+}
+
+.multstlo-map-wrap {
+	position: relative;
+}
+
+.multstlo-map {
+	position: relative;
+	inline-size: 100%;
+	block-size: var(--multstlo-map-height);
+	background: var(--multstlo-surface);
+	border-radius: var(--multstlo-radius);
+	overflow: hidden;
+	z-index: 0;
+}
+
+/* Stack on narrow containers: map first, then the list. */
+@container (max-width: 720px) {
+	.multstlo-layout-list_left .multstlo-body {
+		flex-direction: column;
+	}
+
+	.multstlo-layout-list_left .multstlo-map-wrap {
+		order: -1;
+	}
+
+	.multstlo-layout-list_left .multstlo-results {
+		flex-basis: auto;
+		max-block-size: none;
+	}
+
+	.multstlo-layout-list_left .multstlo-list {
+		overflow: visible;
+	}
+
+	.multstlo-map {
+		block-size: min(var(--multstlo-map-height), 60vh);
+	}
+
+	.multstlo-field-submit,
+	.multstlo-field-submit .multstlo-button {
+		flex-basis: 100%;
+		inline-size: 100%;
+	}
+}
+
+/* Results ------------------------------------------------------------------ */
+
+.multstlo-results-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5em;
+	margin-block-end: 0.5em;
+}
+
+.multstlo-status {
+	margin: 0;
+	font-size: 0.9em;
+}
+
+.multstlo-sort {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+}
+
+.multstlo-sort .multstlo-select {
+	inline-size: auto;
+	min-block-size: 2.25em;
+	padding-block: 0.25em;
+}
+
+.multstlo-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.multstlo-item {
+	position: relative;
+	margin: 0;
+	padding: 0.85em 1em;
+	background: var(--multstlo-card, transparent);
+	border: 1px solid var(--multstlo-border);
+	border-inline-start: 4px solid transparent;
+	border-radius: var(--multstlo-radius);
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.multstlo-item + .multstlo-item {
+	margin-block-start: 0.5em;
+}
+
+.multstlo-item:hover,
+.multstlo-item:focus-within,
+.multstlo-item.is-active {
+	background: var(--multstlo-surface);
+	border-inline-start-color: var(--multstlo-primary);
+}
+
+.multstlo-item-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.75em;
+}
+
+.multstlo-item-title {
+	margin: 0;
+	font-size: 1.05em;
+	line-height: 1.3;
+}
+
+.multstlo-item-name {
+	padding: 0;
+	font: inherit;
+	font-weight: var(--multstlo-title-weight, 700);
+	color: inherit;
+	text-align: start;
+	background: none;
+	border: 0;
+	cursor: pointer;
+}
+
+.multstlo-item-name:hover {
+	color: var(--multstlo-primary);
+	text-decoration: underline;
+}
+
+.multstlo-distance {
+	flex: 0 0 auto;
+	font-size: 0.875em;
+	font-weight: 600;
+	color: var(--multstlo-primary);
+	white-space: nowrap;
+}
+
+.multstlo-item-address {
+	margin: 0.35em 0 0;
+	font-size: 0.925em;
+}
+
+.multstlo-item-hours {
+	margin: 0.25em 0 0;
+	font-size: 0.875em;
+	font-weight: 600;
+}
+
+.multstlo-item-fields {
+	margin: 0.4em 0 0;
+	font-size: 0.875em;
+}
+
+.multstlo-item-fields div {
+	display: flex;
+	gap: 0.35em;
+}
+
+.multstlo-item-fields dt {
+	font-weight: 600;
+}
+
+.multstlo-item-fields dt::after {
+	content: ":";
+}
+
+.multstlo-item-fields dd {
+	margin: 0;
+}
+
+.multstlo-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4em 0.9em;
+	margin-block-start: 0.6em;
+}
+
+.multstlo-action {
+	font-size: 0.875em;
+	font-weight: 600;
+	color: var(--multstlo-primary);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.multstlo-action:hover {
+	text-decoration-thickness: 2px;
+}
+
+.multstlo-badge {
+	display: inline-block;
+	margin: 0.35em 0 0;
+	padding: 0.1em 0.55em;
+	font-size: 0.75em;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	border-radius: 999px;
+	color: #fff;
+	background: #646970;
+}
+
+.multstlo-badge-temporarily_closed {
+	background: #b32d2e;
+}
+
+.multstlo-badge-coming_soon {
+	background: #996800;
+}
+
+.multstlo-load-more {
+	inline-size: 100%;
+	margin-block-start: 0.75em;
+}
+
+.multstlo-load-more[hidden] {
+	display: none;
+}
+
+.multstlo-locator.is-loading .multstlo-list {
+	opacity: 0.55;
+	transition: opacity 0.15s ease;
+}
+
+/* Map pieces -------------------------------------------------------------- */
+
+.multstlo-marker {
+	background: none;
+	border: 0;
+	transform-origin: 50% 100%;
+}
+
+.multstlo-marker svg {
+	display: block;
+	filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+	transition: transform 0.15s ease;
+	transform-origin: 50% 100%;
+}
+
+.multstlo-marker.is-active svg,
+.multstlo-marker:focus-visible svg {
+	transform: scale(1.25);
+}
+
+.multstlo-marker-circle svg,
+.multstlo-marker-dot svg {
+	transform-origin: 50% 50%;
+}
+
+.multstlo-marker:focus-visible {
+	outline: 2px solid var(--multstlo-primary);
+	outline-offset: 2px;
+}
+
+.multstlo-popup {
+	font-size: 0.95em;
+	line-height: 1.4;
+}
+
+/*
+ * Leaflet sizes a popup by measuring its content with white-space: nowrap.
+ * Themes that set text-wrap on paragraphs (Twenty Twenty-Five uses
+ * text-wrap: pretty) block that from reaching the text, and the popup
+ * shrinks to one word per line.
+ */
+.multstlo-popup p {
+	margin: 0 0 0.35em;
+	white-space: inherit;
+	text-wrap: inherit;
+}
+
+.multstlo-popup-title {
+	font-weight: var(--multstlo-title-weight, 700);
+	font-size: 1.05em;
+}
+
+.multstlo-popup .multstlo-actions {
+	margin-block-start: 0.4em;
+}
+
+.multstlo-map-hint {
+	position: absolute;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1em;
+	font-size: 1.1em;
+	font-weight: 600;
+	color: #fff;
+	text-align: center;
+	background: rgba(0, 0, 0, 0.5);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+}
+
+.multstlo-map-hint.is-visible {
+	opacity: 1;
+}
+
+.multstlo-consent {
+	position: absolute;
+	inset: 0;
+	z-index: 1001;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75em;
+	padding: 1.5em;
+	text-align: center;
+	background: var(--multstlo-surface);
+}
+
+.multstlo-consent p {
+	max-inline-size: 32em;
+	margin: 0;
+}
+
+.multstlo-fullscreen-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 30px;
+	block-size: 30px;
+	padding: 0;
+	color: #1e1e1e;
+	background: #fff;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.multstlo-fullscreen-button:hover {
+	background: #f4f4f4;
+}
+
+.leaflet-touch .multstlo-fullscreen-button {
+	inline-size: 30px;
+	block-size: 30px;
+}
+
+.multstlo-map-wrap:fullscreen,
+.multstlo-single-map-wrap:fullscreen {
+	background: #fff;
+}
+
+.multstlo-map-wrap:fullscreen .multstlo-map,
+.multstlo-single-map-wrap:fullscreen .multstlo-single-map,
+.multstlo-pseudo-fullscreen .multstlo-map,
+.multstlo-pseudo-fullscreen .multstlo-single-map {
+	block-size: 100%;
+	border-radius: 0;
+}
+
+.multstlo-pseudo-fullscreen {
+	position: fixed !important;
+	inset: 0;
+	z-index: 999999;
+	background: #fff;
+}
+
+.multstlo-pseudo-fullscreen.multstlo-single-map,
+.multstlo-pseudo-fullscreen.multstlo-map {
+	block-size: 100% !important;
+}
+
+html.multstlo-no-scroll,
+html.multstlo-no-scroll body {
+	overflow: hidden;
+}
+
+/* Keep theme image rules from breaking Leaflet tiles. */
+.multstlo-locator .leaflet-container img,
+.multstlo-single .leaflet-container img {
+	max-width: none !important;
+	max-height: none !important;
+	box-shadow: none;
+}
+
+.multstlo-locator .leaflet-container,
+.multstlo-single .leaflet-container {
+	font: inherit;
+	font-size: 0.875rem;
+}
+
+.multstlo-locator .leaflet-popup-content a,
+.multstlo-single .leaflet-popup-content a {
+	color: var(--multstlo-primary);
+}
+
+/* Customization: card, density, button, link and cluster styles ------------- */
+
+.multstlo-cards-shadow .multstlo-item {
+	border-color: transparent;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.multstlo-cards-shadow .multstlo-item.is-active,
+.multstlo-cards-shadow .multstlo-item:hover,
+.multstlo-cards-shadow .multstlo-item:focus-within {
+	border-inline-start-color: var(--multstlo-primary);
+}
+
+.multstlo-cards-flat .multstlo-item {
+	border: 0;
+	border-block-end: 1px solid var(--multstlo-border);
+	border-inline-start: 4px solid transparent;
+	border-radius: 0;
+}
+
+.multstlo-cards-flat .multstlo-item + .multstlo-item {
+	margin-block-start: 0;
+}
+
+.multstlo-cards-flat .multstlo-item.is-active,
+.multstlo-cards-flat .multstlo-item:hover,
+.multstlo-cards-flat .multstlo-item:focus-within {
+	border-inline-start-color: var(--multstlo-primary);
+}
+
+.multstlo-density-compact .multstlo-item {
+	padding: 0.55em 0.75em;
+}
+
+.multstlo-density-compact .multstlo-item + .multstlo-item {
+	margin-block-start: 0.35em;
+}
+
+.multstlo-density-compact.multstlo-cards-flat .multstlo-item + .multstlo-item {
+	margin-block-start: 0;
+}
+
+.multstlo-density-compact .multstlo-actions {
+	margin-block-start: 0.35em;
+}
+
+.multstlo-density-compact .multstlo-item-address,
+.multstlo-density-compact .multstlo-item-hours {
+	margin-block-start: 0.15em;
+}
+
+.multstlo-buttons-outline .multstlo-button:not(.multstlo-button-secondary) {
+	color: var(--multstlo-button);
+	background: transparent;
+}
+
+.multstlo-buttons-outline .multstlo-button:not(.multstlo-button-secondary):hover,
+.multstlo-buttons-outline .multstlo-button:not(.multstlo-button-secondary):focus-visible {
+	color: var(--multstlo-button);
+	background: var(--multstlo-surface);
+	filter: none;
+}
+
+.multstlo-actions-pills .multstlo-actions {
+	gap: 0.4em;
+}
+
+.multstlo-actions-pills .multstlo-action {
+	padding: 0.2em 0.8em;
+	text-decoration: none;
+	border: 1px solid var(--multstlo-border);
+	border-radius: 999px;
+}
+
+.multstlo-actions-pills .multstlo-action:hover,
+.multstlo-actions-pills .multstlo-action:focus-visible {
+	background: var(--multstlo-surface);
+	border-color: var(--multstlo-primary);
+}
+
+.multstlo-cluster-primary .marker-cluster {
+	background-color: rgba(127, 127, 127, 0.25);
+	background-color: color-mix(in srgb, var(--multstlo-primary) 30%, transparent);
+}
+
+.multstlo-cluster-primary .marker-cluster div {
+	color: #fff;
+	background-color: var(--multstlo-primary);
+}
+
+/* Single store page --------------------------------------------------------- */
+
+.multstlo-back {
+	margin: 0 0 1em;
+	font-size: 0.9em;
+}
+
+.multstlo-back a {
+	color: var(--multstlo-primary);
+}
+
+.multstlo-single-no-map .multstlo-single-grid {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.multstlo-store-embed {
+	margin-block: 1.5em;
+}
+
+.multstlo-single {
+	margin-block: 0 2em;
+}
+
+.multstlo-single-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+	gap: 1.5em;
+	align-items: start;
+}
+
+@media (max-width: 720px) {
+	.multstlo-single-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.multstlo-single-map-wrap {
+		order: -1;
+	}
+}
+
+.multstlo-single-heading {
+	margin: 1em 0 0.4em;
+	font-size: 1.1em;
+}
+
+.multstlo-single-info > :first-child {
+	margin-block-start: 0;
+}
+
+.multstlo-single-address {
+	font-style: normal;
+}
+
+.multstlo-single-contact {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.multstlo-single-contact li {
+	margin: 0 0 0.25em;
+}
+
+.multstlo-label {
+	font-weight: 600;
+}
+
+.multstlo-single .multstlo-actions {
+	gap: 0.5em;
+	margin-block-start: 1em;
+}
+
+.multstlo-single-fields {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0.25em 1em;
+	margin: 1em 0 0;
+}
+
+.multstlo-single-fields dt {
+	font-weight: 600;
+}
+
+.multstlo-single-fields dd {
+	margin: 0;
+}
+
+.multstlo-single-map-wrap {
+	position: relative;
+}
+
+.multstlo-single-map {
+	position: relative;
+	inline-size: 100%;
+	block-size: 360px;
+	background: var(--multstlo-surface);
+	border-radius: var(--multstlo-radius);
+	overflow: hidden;
+	z-index: 0;
+}
+
+.multstlo-hours {
+	inline-size: 100%;
+	max-inline-size: 28em;
+	border-collapse: collapse;
+}
+
+.multstlo-hours th,
+.multstlo-hours td {
+	padding: 0.4em 0.5em;
+	text-align: start;
+	border-block-end: 1px solid var(--multstlo-border);
+}
+
+.multstlo-hours th {
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.multstlo-locator *,
+	.multstlo-single * {
+		transition: none !important;
+	}
+}

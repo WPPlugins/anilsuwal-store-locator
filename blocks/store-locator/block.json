@@ -1,0 +1,52 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "anilsuwal-store-locator/store-locator",
+	"version": "1.0.0",
+	"title": "Multiple Store Locator",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "A searchable map of your stores with a results list.",
+	"keywords": [
+		"map",
+		"stores",
+		"locations",
+		"find"
+	],
+	"textdomain": "anilsuwal-store-locator",
+	"attributes": {
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"radius": {
+			"type": "number",
+			"default": 0
+		},
+		"layout": {
+			"type": "string",
+			"default": ""
+		},
+		"height": {
+			"type": "string",
+			"default": ""
+		},
+		"zoom": {
+			"type": "number",
+			"default": 0
+		},
+		"align": {
+			"type": "string",
+			"default": "wide"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": true,
+		"align": [
+			"wide",
+			"full"
+		]
+	},
+	"editorScript": "file:./index.js"
+}
